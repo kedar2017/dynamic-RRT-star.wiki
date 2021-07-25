@@ -17,6 +17,8 @@ The algorithm searches for all nodes within a boundary near the new node and sel
 After choosing the most optimal parent for the random node, it is inserted into the tree. RRT* further optimizes the tree structure by employing rewiring, as discussed below. 
 The algorithm starts again by considering candidate nodes out of the boundary near the newly added node. For every nearby node in the boundary, a path is drawn starting from the newly added node to the nearby node (opposite to how the path was drawn in the algorithm for choosing parent). If the path is obstacle free and the total cost of this path is lower than the current cost to nearest node, the newly added random node is a better parent than the current parent of the nearest node. Rewiring is done to reflect this change in the parent. The optimization step of the algorithm is shown below. 
  
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Rewire.svg">
+
 This completes one step of the RRT* algorithm. That is, adding new nodes to expand the tree. As the tree expands and its nodes reach nearer to the goal location through expanding, the iteration is stopped. RRT* in action is shown below. 
 
  
