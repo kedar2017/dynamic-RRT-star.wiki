@@ -33,10 +33,10 @@ The light blue circles are dynamic or moving obstacles. The robot starts on the 
 
 
 1.	World thread: 
-a.	Maintains the state of the world (clock)
-b.	Reads robot’s current position 
-c.	Reads robot’s next local destination 
-d.	Based on the above two, sets the destination of the robot (moves it along the best path)
+..*	Maintains the state of the world (clock)
+..*	Reads robot’s current position 
+..*	Reads robot’s next local destination 
+..*	Based on the above two, sets the destination of the robot (moves it along the best path)
 2.	Render thread 
 a.	Reads robot’s current position 
 b.	Reads dynamic obstacle’s position 
