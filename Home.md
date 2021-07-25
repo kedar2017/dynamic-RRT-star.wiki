@@ -90,13 +90,17 @@ Let’s say there is a collision with a dynamic obstacle. The main thread issues
 
 After setting up the neighborhood around the robot’s position, an assumption had to be made to simplify the process of reaching to the final goal location. The assumption is that the robot is currently on the optimal path towards the goal location and should return to this same path, after navigating around the dynamic obstacle. The node on the optimal path immediately following the node that is closest to the obstacle, without colliding, will be the replanned local goal. The following figures illustrate the idea. 
 
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Replan_Replan_Goal_Location.svg">
+
  
 As shown above, once the replan local goal location is decided, a rewiring and RRT* (discussed previously) is executed to find a path to the re-planned goal. 
 
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Replan_RRT.svg">
  
 Once a new path to the re-planned local goal is found, the current optimal path between the robot’s location and replanned local goal location is invalidated. Instead, the new path shown in Blue is added to the optimal path. The rest of the optimal path post the replanned goal node stays the same. 
 
- 
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Replan_RRT_Modify_Path.svg">
+
 When the robot reaches the re-planned goal location, the execution of the original optimal path resumes. Whenever the robot encounters the dynamic obstacle, the replanning algorithm is executed and the replan goal location will always stay on the optimal path to the global goal. 
 The simulation results demonstrate the robot’s ability to re-plan a path around any dynamic obstacle and reach the goal. 
  
