@@ -4,7 +4,7 @@ We will first discuss how RRT* operates. It is much similar in comparison to RRT
 
 Below is the pseudo code for RRT*. Each step of the code is discussed in detail later. 
 
-<img width="496"alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIFs_Videos_Images/RRT_Start_Code.svg">
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIFs_Videos_Images/RRT_Start_Code.svg">
 
 The algorithm begins by sampling a random node in the robot’s configuration space. A nearest node to the randomly sampled node is selected from the existing tree. The random node and its nearest node in the tree are selected to select an optimal parent node for the random node to be added to the tree. The cost to reach the random node through the nearest node is used as a starting point in the optimization. 
 
