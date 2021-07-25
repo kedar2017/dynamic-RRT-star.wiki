@@ -52,14 +52,24 @@ Path re-planning
 
 The robot starts moving along the optimal path generated in the first part of this discussion. Re-planning begins with the determination of whether of not the moving obstacle is blocking the path. There are multiple possibilities while determining whether the dynamic obstacle blocks the robot’s path. 
 
- 
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Robot_Obstacle_1.svg">
+
+
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Robot_Obstacle_2.svg">
+
  
 Let’s zoom in near the robot’s current position. The purple trajectory is robot’s current optimal path towards the goal. The green trajectory is the dynamic obstacle’s path. We mark the robot and obstacles current and next location. 
  
+
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Robot_Collision_1.svg">
+
+
 The first condition to check is if the distance between obstacle and robot is less than the sum of robot’s and obstacles radii. Both at obstacle’s current location and the next location. 
 That is, (A < Sum of radii of robot and obstacle OR B < Sum of radii of robot and obstacle)
 
- 
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Robot_Collision_2.svg">
+
+
 If the above condition is true, then there is clearly a collision about to occur. Next, we check for the cosine of angles to the end points of the obstacles motion from robot’s current position. If any of those angles is greater than 90, we know for sure the obstacle is not going to cut through the robot’s path at least for the current time step. 
 
  
