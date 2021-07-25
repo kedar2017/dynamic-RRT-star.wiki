@@ -21,7 +21,7 @@ The algorithm starts again by considering candidate nodes out of the boundary ne
 
 This completes one step of the RRT* algorithm. That is, adding new nodes to expand the tree. As the tree expands and its nodes reach nearer to the goal location through expanding, the iteration is stopped. RRT* in action is shown below. 
 
- 
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/RRT__Tree_Expansion.gif">
 
 The dark green circles are static obstacles. The bright green circles are start and goal nodes. Notice how the tree doesn’t expand into the obstacles. The optimal path from source to the goal is selected.
 
