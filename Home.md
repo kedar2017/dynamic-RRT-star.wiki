@@ -85,5 +85,4 @@ Once a new path to the re-planned local goal is found, the current optimal path 
 When the robot reaches the re-planned goal location, the execution of the original optimal path resumes. Whenever the robot encounters the dynamic obstacle, the replanning algorithm is executed and the replan goal location will always stay on the optimal path to the global goal. 
 The simulation results demonstrate the robot’s ability to re-plan a path around any dynamic obstacle and reach the goal. 
  
-
 <img width="496" alt="RRT* Simulation" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/GIFs_Videos_Images_RRT__Full_Video.gif">
