@@ -61,29 +61,32 @@ The robot starts moving along the optimal path generated in the first part of th
 Let’s zoom in near the robot’s current position. The purple trajectory is robot’s current optimal path towards the goal. The green trajectory is the dynamic obstacle’s path. We mark the robot and obstacles current and next location. 
  
 
-<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Robot_Collision_1.svg">
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Robot_Obstacle_Collision_1.svg">
 
 
 The first condition to check is if the distance between obstacle and robot is less than the sum of robot’s and obstacles radii. Both at obstacle’s current location and the next location. 
 That is, (A < Sum of radii of robot and obstacle OR B < Sum of radii of robot and obstacle)
 
-<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Robot_Collision_2.svg">
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Robot_Obstacle_Collision_2.svg">
 
 
 If the above condition is true, then there is clearly a collision about to occur. Next, we check for the cosine of angles to the end points of the obstacles motion from robot’s current position. If any of those angles is greater than 90, we know for sure the obstacle is not going to cut through the robot’s path at least for the current time step. 
 
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Robot_Obstacle_Collision_3.svg">
  
 If not, we also check, if the minimum vertical distance (C) between the robot’s current position and the obstacle’s path between it’s current and next node is greater than the sum of radii of obstacle and robot. If no, there is a collision about to occur. 
 
- 
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Robot_Obstacle_Collision_4.svg">
 
 If the distance between the current and next positions of the obstacle is too large, the same step can be broken down into multiple points and then for each of those points the above three conditions can be applied to check for collision. 
 
 Now that we have figured out how to check for collisions with dynamic obstacles, we move on the re-planning step. 
 Let’s say there is a collision with a dynamic obstacle. The main thread issues a replanning step. The re-planning algorithm is implemented as follows. 
 
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Replan.svg">
  
- 
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Replan_Neighborhood.svg">
+
 
 After setting up the neighborhood around the robot’s position, an assumption had to be made to simplify the process of reaching to the final goal location. The assumption is that the robot is currently on the optimal path towards the goal location and should return to this same path, after navigating around the dynamic obstacle. The node on the optimal path immediately following the node that is closest to the obstacle, without colliding, will be the replanned local goal. The following figures illustrate the idea. 
 
