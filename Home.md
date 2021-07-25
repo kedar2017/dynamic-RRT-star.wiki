@@ -86,4 +86,4 @@ When the robot reaches the re-planned goal location, the execution of the origin
 The simulation results demonstrate the robot’s ability to re-plan a path around any dynamic obstacle and reach the goal. 
  
 
-<img width="496" alt="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/RRT_Start_Code.svg" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/GIFs_Videos_Images_RRT__Full_Video.mov">
+<img width="496" alt="RRT* Simulation" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/GIFs_Videos_Images_RRT__Full_Video.gif">
