@@ -1,19 +1,14 @@
-
-<img width="496" alt="Screen Shot 2021-06-25 at 2 06 08 PM" src="https://raw.githubusercontent.com/kedar2017/dynamic-RRT-star/main/Sample_Replanning_With_Dynamic_Obstacle.png">
-
-Sample replanning with dynamic obstacle on the optimal path to goal
-
-
 We will first discuss how RRT* operates. It is much similar in comparison to RRT. The algorithm starts by building a tree using random samples from the robot’s operating space and adds new samples to the tree. However, there are two notable differences with respect to RRT:
 1.	New edge addition 
 2.	Additional step to optimize path cost through rewiring 
 
 Below is the pseudo code for RRT*. Each step of the code is discussed in detail later. 
 
- 
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIFs_Videos_Images/RRT_Start_Code.svg">
+
 The algorithm begins by sampling a random node in the robot’s configuration space. A nearest node to the randomly sampled node is selected from the existing tree. The random node and its nearest node in the tree are selected to select an optimal parent node for the random node to be added to the tree. The cost to reach the random node through the nearest node is used as a starting point in the optimization. 
 
- 
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIFs_Videos_Images/Select_Parent.svg">
 
  
 The algorithm searches for all nodes within a boundary near the new node and selects the node that has minimum cost to reach the random node. One condition while looping through the nodes is that the potential path has to obstacle free. 
