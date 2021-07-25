@@ -29,6 +29,8 @@ The dark green circles are static obstacles. The bright green circles are start 
 
 The light blue circles are dynamic or moving obstacles. The robot starts on the selected path highlighted in RED. This is a good time to look at how the software components work and interact with each other. To make the robot move along the path towards goal and at the same time be able to handle collision with dynamic obstacles while having the freedom to visualize every bit of what’s happening with the robot motion, we run three threads as below:
  
+<img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/MultiThreading_Approach.svg">
+
 
 1.	World thread: 
 a.	Maintains the state of the world (clock)
