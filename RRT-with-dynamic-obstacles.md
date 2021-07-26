@@ -1,3 +1,5 @@
+# RRT* 
+
 We will first discuss how RRT* operates. It is much similar in comparison to RRT. The algorithm starts by building a tree using random samples from the robot’s operating space and adds new samples to the tree. However, there are two notable differences with respect to RRT:
 1.	New edge addition 
 2.	Additional step to optimize path cost through rewiring 
