@@ -73,7 +73,7 @@ The first condition to check is if the distance between obstacle and robot is le
 That is, 
 
 ```
-A < Sum of radii of robot and obstacle OR B < Sum of radii of robot and obstacle
+**A** < (Sum of radii of robot and obstacle) OR **B** < (Sum of radii of robot and obstacle)
 ```
 
 <img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Robot_Obstacle_Collision_2.svg">
