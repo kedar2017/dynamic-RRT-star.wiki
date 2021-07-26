@@ -10,6 +10,8 @@ The algorithm begins by sampling a random node in the robot’s configuration sp
 
 <img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Choose_Parent.svg">
 
+***
+
 <img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Select_Parent.svg">
  
 The algorithm searches for all nodes within a boundary near the new node and selects the node that has minimum cost to reach the random node. One condition while looping through the nodes is that the potential path has to obstacle free. 
@@ -33,22 +35,23 @@ The light blue circles are dynamic or moving obstacles. The robot starts on the 
 
 
 1.	World thread: 
-..*	Maintains the state of the world (clock)
-..*	Reads robot’s current position 
-..*	Reads robot’s next local destination 
-..*	Based on the above two, sets the destination of the robot (moves it along the best path)
+     * Maintains the state of the world (clock)
+     * Reads robot’s current position 
+     * Reads robot’s next local destination
+     * Based on the above two, sets the destination of the robot (moves it along the best path)
+
 2.	Render thread 
-a.	Reads robot’s current position 
-b.	Reads dynamic obstacle’s position 
-c.	Renders the robot, dynamic obstacles, static obstacles and the robot’s path towards goal 
+     * Reads robot’s current position 
+     * Reads dynamic obstacle’s position 
+     * Renders the robot, dynamic obstacles, static obstacles and the robot’s path towards goal 
 3.	Main thread 
-a.	Checks for robot’s collision with dynamic obstacles 
-b.	If needed, does the path re-planning around the obstacle 
-c.	Updates the re-planned path 
+     * Checks for robot’s collision with dynamic obstacles 
+     * If needed, does the path re-planning around the obstacle 
+     * Updates the re-planned path 
 
 Robots operating in the real world have sensors to detect the obstacles. For this study, we ignore the sensors and instead place a threshold range and when the dynamic obstacle is within the threshold range and the some other conditions (discussed next) are satisfied, re-planning algorithm is triggered in the main loop to allow for navigating the obstacle. 
 
-Path re-planning 
+# Path re-planning 
 
 The robot starts moving along the optimal path generated in the first part of this discussion. Re-planning begins with the determination of whether of not the moving obstacle is blocking the path. There are multiple possibilities while determining whether the dynamic obstacle blocks the robot’s path. 
 
@@ -84,7 +87,9 @@ Now that we have figured out how to check for collisions with dynamic obstacles,
 Let’s say there is a collision with a dynamic obstacle. The main thread issues a replanning step. The re-planning algorithm is implemented as follows. 
 
 <img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Replan.svg">
- 
+
+
+
 <img width="496" alt="RRT* Pseudo code" src="https://github.com/kedar2017/dynamic-RRT-star/blob/main/GIF_Video_Image/Replan_Neighborhood.svg">
 
 
